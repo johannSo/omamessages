@@ -1143,7 +1143,7 @@ dependencies = [
 
 [[package]]
 name = "omamessages"
-version = "0.2.3"
+version = "0.3.0"
 dependencies = [
  "anyhow",
  "async-channel",
@@ -1165,8 +1165,8 @@ dependencies = [
 
 [[package]]
 name = "omatel-api"
-version = "0.2.1"
-source = "git+https://github.com/omamobile/omatel?tag=v0.2.1#4537d9114df519986e872bd1210ab53b313d15dd"
+version = "0.3.0"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
 dependencies = [
  "serde",
  "toml 0.9.12+spec-1.1.0",
@@ -1176,8 +1176,8 @@ dependencies = [
 
 [[package]]
 name = "omatel-contacts"
-version = "0.2.1"
-source = "git+https://github.com/omamobile/omatel?tag=v0.2.1#4537d9114df519986e872bd1210ab53b313d15dd"
+version = "0.3.0"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
 dependencies = [
  "phonenumber",
  "thiserror",
@@ -1186,8 +1186,8 @@ dependencies = [
 
 [[package]]
 name = "omatel-mock"
-version = "0.2.1"
-source = "git+https://github.com/omamobile/omatel?tag=v0.2.1#4537d9114df519986e872bd1210ab53b313d15dd"
+version = "0.3.0"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
 dependencies = [
  "anyhow",
  "clap",
@@ -1203,8 +1203,8 @@ dependencies = [
 
 [[package]]
 name = "omatel-store"
-version = "0.2.1"
-source = "git+https://github.com/omamobile/omatel?tag=v0.2.1#4537d9114df519986e872bd1210ab53b313d15dd"
+version = "0.3.0"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
 dependencies = [
  "omatel-contacts",
  "rusqlite",
@@ -1216,8 +1216,8 @@ dependencies = [
 
 [[package]]
 name = "omatel-theme"
-version = "0.2.1"
-source = "git+https://github.com/omamobile/omatel?tag=v0.2.1#4537d9114df519986e872bd1210ab53b313d15dd"
+version = "0.3.0"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
 dependencies = [
  "gtk4",
  "libadwaita",
@@ -1956,6 +1956,7 @@ version = "1.28.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7cc1186384beb7dd8eedea376413fd654937285ea6c9cfbb928dc3043ea4b606"
 dependencies = [
+ "getrandom",
  "js-sys",
  "serde_core",
  "wasm-bindgen",
