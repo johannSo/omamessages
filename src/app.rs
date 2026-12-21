@@ -38,6 +38,11 @@ type Flag = (&'static str, fn(&Conversation) -> bool, FlagSetter);
 pub const APP_ID: &str = "org.omamobile.Messages";
 /// Messages shown when a thread opens; scrolling to the top loads more.
 const PAGE: usize = 60;
+/// The "New message" button floating over the conversation list, in
+/// logical pixels: a 48 px touch target at least, whatever the scale.
+const FAB_SIZE: i32 = 56;
+const FAB_MARGIN: i32 = 18;
+const _: () = assert!(FAB_SIZE >= 48);
 
 const EXTRA_CSS: &str = "
 .conversation-row { padding: 10px 12px; }
@@ -70,6 +75,7 @@ const EXTRA_CSS: &str = "
   color: var(--window-fg-color);
 }
 .send-button { min-width: 48px; min-height: 48px; }
+.fab { box-shadow: 0 2px 6px alpha(black, 0.3); }
 ";
 
 pub fn run() -> glib::ExitCode {
@@ -194,7 +200,12 @@ fn local_now() -> chrono::DateTime<chrono::Local> {
 
 impl Ui {
     fn build(app: &adw::Application) -> Rc<Ui> {
-        let monitor = omatel_theme::install(EXTRA_CSS);
+        // The list's room under its last row follows the button's size.
+        let css = format!(
+            "{EXTRA_CSS}.fab-clearance {{ padding-bottom: {}px; }}\n",
+            FAB_SIZE + 2 * FAB_MARGIN
+        );
+        let monitor = omatel_theme::install(&css);
         let settings = Settings::load();
         let region = settings.region(number::default_region);
         let dir = omatel_store::data_dir();
@@ -517,8 +528,20 @@ impl Ui {
 
     fn build_list_page(self: &Rc<Self>) {
         let header = adw::HeaderBar::new();
-        let compose = gtk::Button::from_icon_name("list-add-symbolic");
-        compose.set_tooltip_text(Some("New message"));
+        // "New message" floats at the bottom right, over the list, the way
+        // phone messaging apps put it: in reach of the thumb.
+        let compose = gtk::Button::builder()
+            .icon_name("list-add-symbolic")
+            .tooltip_text("New message")
+            .halign(gtk::Align::End)
+            .valign(gtk::Align::End)
+            .width_request(FAB_SIZE)
+            .height_request(FAB_SIZE)
+            .margin_end(FAB_MARGIN)
+            .margin_bottom(FAB_MARGIN)
+            .css_classes(["suggested-action", "circular", "fab"])
+            .build();
+        compose.update_property(&[gtk::accessible::Property::Label("New message")]);
         let weak = Rc::downgrade(self);
         compose.connect_clicked(move |_| {
             if let Some(ui) = weak.upgrade() {
@@ -539,7 +562,6 @@ impl Ui {
             .tooltip_text("Menu")
             .build();
         header.pack_end(&menu_button);
-        header.pack_end(&compose);
 
         let search_bar = gtk::Box::new(gtk::Orientation::Horizontal, 0);
         search_bar.set_margin_start(12);
@@ -572,11 +594,25 @@ impl Ui {
         self.list_stack.add_named(&results, Some("search"));
         self.connect_list(&self.main_list);
 
+        // Room under the last row, so it can scroll clear of the button.
+        self.main_list.list.add_css_class("fab-clearance");
+        // The button stays put while the list scrolls under it, and hides
+        // while search results show: they are not a place to start a
+        // conversation from.
+        let overlay = gtk::Overlay::new();
+        overlay.set_child(Some(&self.list_stack));
+        overlay.add_overlay(&compose);
+        self.list_stack
+            .bind_property("visible-child-name", &compose, "visible")
+            .transform_to(|_, name: Option<String>| Some(name.as_deref() != Some("search")))
+            .sync_create()
+            .build();
+
         let tv = adw::ToolbarView::new();
         tv.add_top_bar(&header);
         tv.add_top_bar(&search_bar);
         tv.add_top_bar(&self.banner());
-        tv.set_content(Some(&self.list_stack));
+        tv.set_content(Some(&overlay));
         let page = adw::NavigationPage::builder()
             .title("Messages")
             .tag("list")
