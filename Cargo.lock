@@ -1166,7 +1166,7 @@ dependencies = [
 [[package]]
 name = "omatel-api"
 version = "0.3.0"
-source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#6705d467a7ebd82ee74e0734d87d96a7b7f5eedb"
 dependencies = [
  "serde",
  "toml 0.9.12+spec-1.1.0",
@@ -1177,7 +1177,7 @@ dependencies = [
 [[package]]
 name = "omatel-contacts"
 version = "0.3.0"
-source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#6705d467a7ebd82ee74e0734d87d96a7b7f5eedb"
 dependencies = [
  "phonenumber",
  "thiserror",
@@ -1187,7 +1187,7 @@ dependencies = [
 [[package]]
 name = "omatel-mock"
 version = "0.3.0"
-source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#6705d467a7ebd82ee74e0734d87d96a7b7f5eedb"
 dependencies = [
  "anyhow",
  "clap",
@@ -1204,7 +1204,7 @@ dependencies = [
 [[package]]
 name = "omatel-store"
 version = "0.3.0"
-source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#6705d467a7ebd82ee74e0734d87d96a7b7f5eedb"
 dependencies = [
  "omatel-contacts",
  "rusqlite",
@@ -1217,7 +1217,7 @@ dependencies = [
 [[package]]
 name = "omatel-theme"
 version = "0.3.0"
-source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#a1d57cbe91ab3f7a733b024ad81a3631288db54f"
+source = "git+https://github.com/johannSo/omatel?branch=mms-through-mmsd-tng#6705d467a7ebd82ee74e0734d87d96a7b7f5eedb"
 dependencies = [
  "gtk4",
  "libadwaita",

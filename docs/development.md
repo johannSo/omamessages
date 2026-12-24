@@ -28,7 +28,7 @@ bin/cross package     # pkgbuild/omamessages-<version>-1-aarch64.pkg.tar.zst
 ## Tests
 
 - `scripts/check.sh`: US spelling, rustfmt, clippy `-D warnings`, the unit
-  tests (the sms: link parser, SMS part counting, time and day-separator text, snippets, attachment stand-ins and sizes, mmsd-tng's settings file, the script parser).
+  tests (the sms: link parser, SMS part counting, time and day-separator text, snippets, attachment stand-ins and sizes, which pictures are shown and which files open, mmsd-tng's settings file, the script parser).
 - `scripts/ui-shots.sh`: every page at 456x900 in a headless Weston inside
   a container (never on your desktop), on fictional demo data
   (`examples/demo-data.rs`), without the agent, into

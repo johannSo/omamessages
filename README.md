@@ -20,8 +20,12 @@ omatel's shared crates, pinned to an omatel release tag.
 - Threads with bubbles, day separators and the state of each message
   (Sending, Sent, Delivered, Not sent with a tap to retry). Older messages
   load as you scroll up. The composer counts SMS parts.
-- MMS: pictures shown in their bubbles, other attachments as a file row
-  that opens in the app your desktop picks; the attach button picks
+- MMS: pictures (JPEG, PNG, GIF and WebP, up to 25 megapixels) shown in
+  their bubbles, those of people who aren't in your contacts after a tap;
+  other attachments as a file row. A tap opens pictures, videos and sounds
+  in the app your desktop picks, asks first for contact cards, calendars
+  and PDFs, and offers to save anything else, also a file whose name
+  doesn't fit its type. The attach button picks
   pictures (or any file) for the next message, shown above the composer
   until it goes. Group conversations show who wrote each message.
 - Writing to a contact, to any number, or to several people at once (the
@@ -32,9 +36,9 @@ omatel's shared crates, pinned to an omatel release tag.
   `--import FILE`; the format is in omatel's `docs/export-format.md`).
 - `sms:`, `smsto:`, `mms:` and `mmsto:` links, with `?body=`.
 
-Not yet: RCS (not planned). Pictures go as they are: Messages doesn't
-shrink them to the carrier's size limit yet (the agent says when one is
-too big).
+Not yet: RCS (not planned). Messages doesn't shrink pictures to the
+carrier's size limit yet (the agent says when one is too big). The agent
+takes their metadata out, so they don't say where they were taken.
 
 **MMS settings.** mmsd-tng keeps the carrier's MMSC, MMS proxy and MMS APN
 and this phone's own number in `~/.mms/modemmanager/mms`. Messages'
