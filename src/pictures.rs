@@ -23,6 +23,10 @@ pub const MAX_PIXELS: u64 = 25_000_000;
 /// metadata.
 const MAX_HEADER: u64 = 1 << 20;
 
+/// The largest compressed color profile in a PNG that is decoded. It is
+/// inflated whole, up to a thousand times its size, whatever the picture's.
+const MAX_PROFILE: u32 = 1 << 16;
+
 /// The width and height of a picture Messages shows, or `None` for one it
 /// doesn't: another type, damaged, or too large.
 pub fn probe(path: &Path) -> Option<(u32, u32)> {
@@ -45,7 +49,7 @@ fn dimensions<F: Read + Seek>(f: &mut F) -> Option<(u32, u32)> {
         Some(u32::from_le_bytes([v[0], v[1], v[2], 0]))
     };
     if head.starts_with(b"\x89PNG\r\n\x1a\n") && head.get(12..16) == Some(b"IHDR") {
-        return Some((be(16)?, be(20)?));
+        return png_profile_fits(f).then_some((be(16)?, be(20)?));
     }
     if head.starts_with(b"GIF87a") || head.starts_with(b"GIF89a") {
         return Some((le16(6)?, le16(8)?));
@@ -67,6 +71,25 @@ fn dimensions<F: Read + Seek>(f: &mut F) -> Option<(u32, u32)> {
         return jpeg_dimensions(f);
     }
     None
+}
+
+/// No color profile over [`MAX_PROFILE`] before the picture data; one
+/// after it is ignored by the decoder.
+fn png_profile_fits<F: Read + Seek>(f: &mut F) -> bool {
+    let mut at = 33; // past the signature and IHDR
+    for _ in 0..1000 {
+        let mut b = [0; 8];
+        if f.seek(SeekFrom::Start(at)).is_err() || f.read_exact(&mut b).is_err() {
+            return true;
+        }
+        let len = u32::from_be_bytes([b[0], b[1], b[2], b[3]]);
+        match &b[4..] {
+            b"IDAT" | b"IEND" => return true,
+            b"iCCP" if len > MAX_PROFILE => return false,
+            _ => at += len as u64 + 12,
+        }
+    }
+    false
 }
 
 /// From the frame header, past the segments before it.
@@ -199,6 +222,19 @@ mod tests {
         b.extend_from_slice(&h.to_be_bytes());
         b.extend_from_slice(&[8, 2, 0, 0, 0]);
         b
+    }
+
+    #[test]
+    fn a_png_with_a_huge_color_profile_is_not_decoded() {
+        let with = |len: u32| {
+            let mut b = png(10, 10);
+            b.extend_from_slice(&[0; 4]);
+            b.extend_from_slice(&len.to_be_bytes());
+            b.extend_from_slice(b"iCCP");
+            b
+        };
+        assert_eq!(size(&with(3000)), Some((10, 10)));
+        assert_eq!(size(&with(400_000)), None);
     }
 
     fn jpeg(w: u16, h: u16, before: usize) -> Vec<u8> {

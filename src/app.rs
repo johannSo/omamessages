@@ -1957,7 +1957,8 @@ impl Ui {
         };
         // Pictures of someone who isn't a contact wait for a tap.
         let known = parts.is_empty() || out || {
-            let number = if m.sender.is_empty() {
+            // In a group, a message without a sender is a stranger's.
+            let number = if m.sender.is_empty() && c.numbers.len() < 2 {
                 Self::primary_number(c)
             } else {
                 m.sender.clone()
@@ -2711,7 +2712,7 @@ impl Ui {
             .title("Sending")
             .description(
                 "The region is two letters (US, GB) for numbers written without a country code; \
-                 leave it blank to take it from the language.",
+                 leave it blank to take it from the phone's time zone or language.",
             )
             .build();
         sending.add(&switch(
